@@ -1,11 +1,17 @@
 # flowmatch_bot
 
-Telegram helper bot for Flowmatch users to query their Telegram Chat ID directly.
+Telegram helper bot for Flowmatch users.
 
 ## Features
-- `/start`: introduction + return chat ID
+- `/start`: one-message multilingual welcome (Chinese/English/Japanese), summary, and quick tutorial
 - `/chatid`: return current chat ID immediately
+- `/bind <code>`: bind Telegram chat ID to Flowmatch account through backend API
 - `/help`: command reference
+
+## Environment Variables
+- `TELEGRAM_BOT_TOKEN` (required)
+- `FLOWMATCH_BIND_API_URL` (optional, required for `/bind`)
+- `FLOWMATCH_BIND_API_TOKEN` (optional, bearer token for bind API)
 
 ## Local Run
 ```bash
@@ -13,17 +19,22 @@ python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
-# edit .env and set TELEGRAM_BOT_TOKEN
-export TELEGRAM_BOT_TOKEN=... # or load from your env manager
+# fill env values
+export TELEGRAM_BOT_TOKEN=...
+export FLOWMATCH_BIND_API_URL=...
+export FLOWMATCH_BIND_API_TOKEN=...
 python bot.py
 ```
 
 ## Railway Deploy
-1. Create a new Railway project and link this repository.
-2. Add env var: `TELEGRAM_BOT_TOKEN`.
-3. Deploy. Railway will run the process from `Procfile` as a worker.
+1. Create a Railway project and connect this repository.
+2. Add env vars in Railway:
+   - `TELEGRAM_BOT_TOKEN`
+   - `FLOWMATCH_BIND_API_URL` (if using `/bind`)
+   - `FLOWMATCH_BIND_API_TOKEN` (if API requires auth)
+3. Deploy. Railway will run `worker: python bot.py` from `Procfile`.
 
 ## Verify
-- Open your bot in Telegram.
-- Send `/chatid`.
-- Copy the returned `Chat ID` into Flowmatch notification settings.
+- Send `/start` to verify multilingual welcome message.
+- Send `/chatid` to verify Chat ID query.
+- Send `/bind <code>` to verify account binding.
